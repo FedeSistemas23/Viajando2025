@@ -40,6 +40,9 @@ namespace CapaDatos
                 cmd.Parameters.AddWithValue("@MediaPension", Hotel.MediaPension);
                 cmd.Parameters.AddWithValue("@PensionCompleta", Hotel.PensionCompleta);
                 cmd.Parameters.AddWithValue("Destino", Hotel.Destino);
+                cmd.Parameters.AddWithValue("@Id_Destino",Hotel.Id_Destino);
+                cmd.Parameters.AddWithValue("@CamaSimple", Hotel.CamaSimple);
+                cmd.Parameters.AddWithValue("@CamaMatrimonial",Hotel.CamaMatrimonial);
                 cmd.ExecuteNonQuery();
             }
             catch (Exception ex)

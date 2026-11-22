@@ -10,7 +10,11 @@ namespace interfazPpal
     {
         CS_ValidarFormulario Validar = new CS_ValidarFormulario();
         CS_LimpiarFormularios Limpiar = new CS_LimpiarFormularios();
-        FrmIngresarEditarPaquetes frmPaquetes;
+        FrmIngresarEditarPaquetes frmPaquetes = new FrmIngresarEditarPaquetes();
+        CN_TraerDestinos CV_TraerDestino = new CN_TraerDestinos();
+        CN_TraerIdDestino CV_TraerIdDestino=new CN_TraerIdDestino();
+       
+        
 
         int Id_Destino;
         string NombreHotel;
@@ -43,7 +47,7 @@ namespace interfazPpal
                         Hotel = new CS_AtributosHotel()
                         {
                             NombreDelHotel = txtNombreProveedor.Text,
-                            Destino = txtDestino.Text,
+                            Destino = cmbDestino.Text,
                             NombreTitularHotel = txtNombre.Text,
                             ApellidoTitularHotel = txtApellido.Text,
                             Cuit = Convert.ToString(txtCuit.Text),
@@ -63,6 +67,9 @@ namespace interfazPpal
                             Desayuno = Convert.ToBoolean(chbDesayuno.Checked),
                             MediaPension = Convert.ToBoolean(chbMediaPension.Checked),
                             PensionCompleta = Convert.ToBoolean(chbPensionCompleta.Checked),
+                            Id_Destino=Id_Destino,
+                            CamaSimple= Convert.ToInt32(npdCamaSimple.Value),
+                            CamaMatrimonial= Convert.ToInt32(npdCamaMatrimonial.Value)
                         };
                         NuevoHotel.GuardarHotelL(Hotel);
                         MessageBox.Show("El producto se ha creado con exito");
@@ -83,7 +90,7 @@ namespace interfazPpal
                 {
                     Id_ProvedorHotel = Convert.ToInt32(dgvHotel.CurrentRow.Cells["Id_ProvedorHotel"].Value.ToString()),
                     NombreDelHotel = txtNombreProveedor.Text,
-                    Destino = txtDestino.Text,
+                    Destino = cmbDestino.Text,
                     NombreTitularHotel = txtNombre.Text,
                     ApellidoTitularHotel = txtApellido.Text,
                     Cuit = Convert.ToString(txtCuit.Text),
@@ -103,6 +110,7 @@ namespace interfazPpal
                     Desayuno = Convert.ToBoolean(chbDesayuno.Checked),
                     MediaPension = Convert.ToBoolean(chbMediaPension.Checked),
                     PensionCompleta = Convert.ToBoolean(chbPensionCompleta.Checked),
+                    Id_Destino=Id_Destino
                 };
                 HotelEditado.EditarHotelL(Hotel);
                 MessageBox.Show("Los datos se han modificado con exito");
@@ -114,6 +122,7 @@ namespace interfazPpal
         private void FrmIngresarEditarProveedorHotel_Load(object sender, EventArgs e)
         {
             MostrarHoteles();
+            cmbDestino.DataSource = CV_TraerDestino.TraeDestinos();
         }
         public void MostrarHoteles()
         {
@@ -159,7 +168,7 @@ namespace interfazPpal
                 editar = true;
                 int Id_Provedor = Convert.ToInt32(dgvHotel.CurrentRow.Cells["Id_ProvedorHotel"].Value.ToString());
                 txtNombreProveedor.Text = dgvHotel.CurrentRow.Cells["Nombre_Hotel"].Value.ToString();
-                txtDestino.Text = dgvHotel.CurrentRow.Cells["Destino"].Value.ToString();
+                cmbDestino.SelectedItem = dgvHotel.CurrentRow.Cells["Destino"].Value.ToString();
                 txtNombre.Text = dgvHotel.CurrentRow.Cells["NombreTitularHotel"].Value.ToString();
                 txtApellido.Text = dgvHotel.CurrentRow.Cells["ApellidoTitularHotel"].Value.ToString();
                 txtCuit.Text = dgvHotel.CurrentRow.Cells["Cuit"].Value.ToString();
@@ -192,6 +201,11 @@ namespace interfazPpal
         {
             NombreHotel= dgvHotel.CurrentRow.Cells["Nombre_Hotel"].Value.ToString();
             frmPaquetes.AgregarHotelAlCombo(NombreHotel);
+        }
+
+        private void cmbDestino_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Id_Destino = CV_TraerIdDestino.TraerIdDestino(cmbDestino.Text);
         }
     }
 }

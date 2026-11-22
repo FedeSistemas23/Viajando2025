@@ -21,6 +21,9 @@
         public int Doble { get; set; }
         public int Triple { get; set; }
         public int Cuadruple { get; set; }
+
+        public int CamaSimple {  get; set; }
+        public int CamaMatrimonial {  get; set; }
         public bool Desayuno { get; set; }
         public bool MediaPension { get; set; }
         public bool PensionCompleta { get; set; }
