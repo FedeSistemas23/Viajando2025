@@ -18,13 +18,16 @@ namespace interfazPpal
         CS_LimpiarFormularios limpiar = new CS_LimpiarFormularios();
         CS_ValidarFormulario Validar = new CS_ValidarFormulario();
         List<CS_AtributosBus> listaBuses;
+        CN_TraerDestinos CV_TraerDestinos = new CN_TraerDestinos();
+        CN_TraerIdDestino CV_TraerIdDestino = new CN_TraerIdDestino();
+        int Id_destino;
 
 
         bool editar = false;
         public FrmIngresarEditarProveedorBus()
         {
             InitializeComponent();
-        }         
+        }
         public void MostrarBuses()
         {
             CN_MostrarBuses buses = new CN_MostrarBuses();
@@ -61,11 +64,13 @@ namespace interfazPpal
                 txtCalle.Text = dgvBus.CurrentRow.Cells["Calle"].Value.ToString();
                 txtNumero.Text = dgvBus.CurrentRow.Cells["Numero"].Value.ToString();
                 txtLocalidad.Text = dgvBus.CurrentRow.Cells["Localidad"].Value.ToString();
-                txtPartido.Text = dgvBus.CurrentRow.Cells["Partido"].Value.ToString();
+                //no existe en la base de datos
+                //txtPartido.Text = dgvBus.CurrentRow.Cells["Partido"].Value.ToString();
                 txtProvincia.Text = dgvBus.CurrentRow.Cells["Provincia"].Value.ToString();
                 txtTelefono.Text = dgvBus.CurrentRow.Cells["Telefono"].Value.ToString();
                 txtEmail.Text = dgvBus.CurrentRow.Cells["Email"].Value.ToString();
-                txtDestino.Text = dgvBus.CurrentRow.Cells["Destino"].Value.ToString();
+                // testear si funciona el selected item
+                cmbDestinos.SelectedItem = dgvBus.CurrentRow.Cells["Destino"].Value.ToString();
                 txtNombre.Text = dgvBus.CurrentRow.Cells["NombreTitularBus"].Value.ToString();
                 txtApellido.Text = dgvBus.CurrentRow.Cells["ApellidoTitularBus"].Value.ToString();
                 txtCuit.Text = dgvBus.CurrentRow.Cells["Cuit"].Value.ToString();
@@ -76,8 +81,9 @@ namespace interfazPpal
 
         private void FrmIngresarEditarProveedorBus_Load(object sender, EventArgs e)
         {
+
             MostrarBuses();
-            dgvBus.RowHeadersVisible = false;
+            dgvBus.RowHeadersVisible = true;
             dgvBus.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvBus.Columns[1].Visible = false;
             dgvBus.Columns[2].Visible = false;
@@ -93,112 +99,123 @@ namespace interfazPpal
             dgvBus.Columns[13].Visible = false;
             dgvBus.Columns[14].Visible = false;
             dgvBus.Columns[15].Visible = false;
+            cmbDestinos.DataSource = CV_TraerDestinos.TraeDestinos();
         }
 
         private void btnGuardar_Click_1(object sender, EventArgs e)
         {
-                CS_AtributosBus Bus;
-                CN_GuardarBus NuevoBus = new CN_GuardarBus();
-                try
+            CS_AtributosBus Bus;
+            CN_GuardarBus NuevoBus = new CN_GuardarBus();
+            try
+            {
+                if (string.IsNullOrEmpty(txtNombreProveedor.Text) || string.IsNullOrEmpty(cmbDestinos.Text) || string.IsNullOrEmpty(txtNombre.Text)
+                    || string.IsNullOrEmpty(txtApellido.Text) || string.IsNullOrEmpty(txtTelefono.Text) || string.IsNullOrEmpty(txtCelular.Text))
                 {
-                    if (string.IsNullOrEmpty(txtNombreProveedor.Text) || string.IsNullOrEmpty(txtDestino.Text) || string.IsNullOrEmpty(txtNombre.Text)
-                        || string.IsNullOrEmpty(txtApellido.Text) || string.IsNullOrEmpty(txtTelefono.Text) || string.IsNullOrEmpty(txtCelular.Text))
+                    MessageBox.Show("Debe con asterisco son obligattorios.");
+                }
+                else
+                {
+                    if (editar == false)
                     {
-                        MessageBox.Show("Debe con asterisco son obligattorios.");
-                    }
-                    else
-                    {
-                        if (editar == false)
+                        Bus = new CS_AtributosBus()
                         {
-                            Bus = new CS_AtributosBus()
-                            {
-                                CantidadDeAsientos = Convert.ToInt32(npdCantidadAsientos.Value),
-                                Cama = Convert.ToInt32(npdAsientosCama.Value),
-                                Semicama = Convert.ToInt32(npdAsientosSemicama.Value),
-                                Calle = txtCalle.Text,
-                                Numero = Convert.ToInt32(txtNumero.Text),
-                                Localidad = txtLocalidad.Text,
-                                Provincia = txtProvincia.Text,
-                                Telefono = Convert.ToString(txtTelefono.Text),
-                                Email = txtEmail.Text,
-                                Destino = txtDestino.Text,
-                                NombreTitularBus = txtNombre.Text,
-                                ApellidoTitularBus = txtApellido.Text,
-                                Cuit = Convert.ToString(txtCuit.Text),
-                                Celular = Convert.ToString(txtCelular.Text),
-                                NombreBus = txtNombreProveedor.Text,
-                            };
-                            NuevoBus.GuardarBusL(Bus);
-                            MessageBox.Show("El producto se ha creado con exito");
-                            MostrarBuses();
-                            limpiar.Limpiar(this);
-                        }
+                            CantidadDeAsientos = Convert.ToInt32(npdCantidadAsientos.Value),
+                            Cama = Convert.ToInt32(npdAsientosCama.Value),
+                            Semicama = Convert.ToInt32(npdAsientosSemicama.Value),
+                            Calle = txtCalle.Text,
+                            Numero = Convert.ToInt32(txtNumero.Text),
+                            Localidad = txtLocalidad.Text,
+                            Provincia = txtProvincia.Text,
+                            Telefono = Convert.ToString(txtTelefono.Text),
+                            Email = txtEmail.Text,
+                            Destino = cmbDestinos.Text,
+                            NombreTitularBus = txtNombre.Text,
+                            ApellidoTitularBus = txtApellido.Text,
+                            Cuit = Convert.ToString(txtCuit.Text),
+                            Celular = Convert.ToString(txtCelular.Text),
+                            NombreBus = txtNombreProveedor.Text,
+                            Id_Destino = Id_destino
+                        };
+                        NuevoBus.GuardarBusL(Bus);
+                        MessageBox.Show("El producto se ha creado con exito");
+                        MostrarBuses();
+                        limpiar.Limpiar(this);
                     }
                 }
-                catch (Exception ex)
-                {
-                    throw new Exception("Error al ejecutar SP o Conexion a la BD. \n \n" + ex.Message);
-                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error al ejecutar SP o Conexion a la BD. \n \n" + ex.Message);
+            }
 
-                if (editar == true)
+            if (editar == true)
+            {
+                CN_EditarBus editarBus = new CN_EditarBus();
+                Bus = new CS_AtributosBus()
                 {
-                    CN_EditarBus editarBus = new CN_EditarBus();
-                    Bus = new CS_AtributosBus()
-                    {
-                        Id_ProvedorBus = Convert.ToInt32(dgvBus.CurrentRow.Cells["Id_ProvedorBus"].Value),
-                        CantidadDeAsientos = Convert.ToInt32(npdCantidadAsientos.Value),
-                        Cama = Convert.ToInt32(npdAsientosCama.Value),
-                        Semicama = Convert.ToInt32(npdAsientosSemicama.Value),
-                        Calle = txtCalle.Text,
-                        Numero = Convert.ToInt32(txtNumero.Text),
-                        Localidad = txtLocalidad.Text,
-                        Provincia = txtProvincia.Text,
-                        Telefono = Convert.ToString(txtTelefono.Text),
-                        Email = txtEmail.Text,
-                        Destino = txtDestino.Text,
-                        NombreTitularBus = txtNombre.Text,
-                        ApellidoTitularBus = txtApellido.Text,
-                        Cuit = Convert.ToString(txtCuit.Text),
-                        Celular = Convert.ToString(txtCelular.Text),
-                        NombreBus = txtNombreProveedor.Text,
+                     Id_ProvedorBus = Convert.ToInt32(dgvBus.CurrentRow.Cells["Id_ProvedorBus"].Value),
+                    CantidadDeAsientos = Convert.ToInt32(npdCantidadAsientos.Value),
+                    Cama = Convert.ToInt32(npdAsientosCama.Value),
+                    Semicama = Convert.ToInt32(npdAsientosSemicama.Value),
+                    Calle = txtCalle.Text,
+                    Numero = Convert.ToInt32(txtNumero.Text),
+                    Localidad = txtLocalidad.Text,
+                    Provincia = txtProvincia.Text,
+                    Telefono = Convert.ToString(txtTelefono.Text),
+                    Email = txtEmail.Text,
+                    Destino = cmbDestinos.Text,
+                    NombreTitularBus = txtNombre.Text,
+                    ApellidoTitularBus = txtApellido.Text,
+                    Cuit = Convert.ToString(txtCuit.Text),
+                    Celular = Convert.ToString(txtCelular.Text),
+                    NombreBus = txtNombreProveedor.Text,
+                    Id_Destino = Id_destino
 
-                    };
-                    editarBus.EditarBusL(Bus);
-                    MessageBox.Show("Los datos se han modificado con exito");
-                    MostrarBuses();
-                    limpiar.Limpiar(this);
-                }
+                };
+                editarBus.EditarBusL(Bus);
+                MessageBox.Show("Los datos se han modificado con exito");
+                MostrarBuses();
+                editar = false;
+                limpiar.Limpiar(this);
             }
         }
 
-        /*private void BtnCancelar_Click_1(object sender, EventArgs e)
+        private void cmbDestinos_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Id_destino = CV_TraerIdDestino.TraerIdDestino(cmbDestinos.Text);
+        }
+    
+
+        private void BtnCancelar_Click_1(object sender, EventArgs e)
         {
             limpiar.Limpiar(this);
         }
 
-        private void txtBuscar_TextChanged(object sender, EventArgs e)
-        {
-            string filtro = txtBuscar.Text.ToLower();
+        /* private void txtBuscar_TextChanged(object sender, EventArgs e)
+         {
+             string filtro = txtBuscar.Text.ToLower();
 
-            // Filtra la lista de objetos
-            var listaFiltrada = listaBuses
-                .Where(bus =>
-                              bus.Destino.ToLower().Contains(filtro)
-                             )
-                .ToList();
-            if (listaFiltrada.Count > 0)
-            {
-                // Actualiza el DataGridView con los resultados filtrados
-                dgvBus =null;
-                dgvBus.DataSource = new BindingList<CS_AtributosBus>(listaFiltrada);
-            }
-            else
-            {
-                MessageBox.Show("No hay provedores ingresesado. Debe ingresar provedores");
-            }
-        }*/
+             // Filtra la lista de objetos
+             var listaFiltrada = listaBuses
+                 .Where(bus =>
+                               bus.Destino.ToLower().Contains(filtro)
+                              )
+                 .ToList();
+             if (listaFiltrada.Count > 0)
+             {
+                 // Actualiza el DataGridView con los resultados filtrados
+                 dgvBus =null;
+                 dgvBus.DataSource = new BindingList<CS_AtributosBus>(listaFiltrada);
+             }
+             else
+             {
+                 MessageBox.Show("No hay provedores ingresesado. Debe ingresar provedores");
+             }
+         }*/
 
     }
+}
 
-    
+
+
 

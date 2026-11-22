@@ -54,6 +54,8 @@ namespace CapaDatos
                                         AsientosCama = Convert.ToInt32(leer["CantidadCamas"]),
                                         AsientosSemicama = Convert.ToInt32(leer["CantidadSemicamas"]),
                                         Destino = leer["Destino"].ToString(),
+
+                                        Id_Destino = Convert.ToInt32(leer["Id_Destino"])
                                     };
 
                                     // Añadir el objeto paquete a la lista de paquetes

@@ -2,6 +2,7 @@
 using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Security.Cryptography;
 
 namespace CapaDatos
 {
@@ -16,6 +17,7 @@ namespace CapaDatos
                     using (SqlCommand cmd = new SqlCommand("GuardarBus", conexion))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
+
                         cmd.Parameters.AddWithValue("@Cantidad_Asientos", bus.CantidadDeAsientos);
                         cmd.Parameters.AddWithValue("@AsientosCamas", bus.Cama);
                         cmd.Parameters.AddWithValue("@AsientosSemicamas", bus.Semicama);
@@ -31,8 +33,10 @@ namespace CapaDatos
                         cmd.Parameters.AddWithValue("@Celular", bus.Celular);
                         cmd.Parameters.AddWithValue("@NombreBus", bus.NombreBus);
                         cmd.Parameters.AddWithValue("@Destino", bus.Destino);
+                        cmd.Parameters.AddWithValue("@Id_Destino", bus.Id_Destino);
 
                         cmd.ExecuteNonQuery();
+                        cmd.Parameters.Clear();
                     }
                 }
             }
@@ -42,6 +46,7 @@ namespace CapaDatos
             }
             finally
             {
+               
                 CerrarConexion();
             }
         }

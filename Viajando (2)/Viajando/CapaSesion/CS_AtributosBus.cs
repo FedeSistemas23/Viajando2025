@@ -21,5 +21,7 @@
         public string Celular { get; set; }
         public string NombreBus { get; set; }
 
+        public int Id_Destino { get; set; }
+
     }
 }
