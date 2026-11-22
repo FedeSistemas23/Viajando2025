@@ -19,7 +19,7 @@ namespace CapaDatos
             cmd.CommandText = "EditarReserva";
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@NroReserva", reserva.NroReserva);
-            cmd.Parameters.AddWithValue("@Id_pasajero", reserva.Id_pasajero) ;
+           // cmd.Parameters.AddWithValue("@Id_pasajero", reserva.Id_pasajero) ;
             cmd.Parameters.AddWithValue("@Id_Paquete", reserva.Id_Paquete);
             cmd.Parameters.AddWithValue("@CantidadPasajeros", reserva.CantidadPasajeros);
             cmd.Parameters.AddWithValue("@Id_Vendedor", reserva.Id_Vendedor);
@@ -29,11 +29,11 @@ namespace CapaDatos
             cmd.Parameters.AddWithValue("@fecha", reserva.FechaReserva);
             cmd.Parameters.AddWithValue("@fechaRegreso", reserva.FechaRegreso);
             
-            if (reserva.NroPago.HasValue)
+         /*   if (reserva.NroPago.HasValue)
                 cmd.Parameters.AddWithValue("@NroPago", reserva.NroPago);
             else
                 cmd.Parameters.AddWithValue("@NroPago", DBNull.Value);
-
+         */
                                            
             if (!string.IsNullOrEmpty(reserva.AscensoMicro))
                 cmd.Parameters.AddWithValue("@Ascenso", reserva.AscensoMicro);
@@ -86,16 +86,16 @@ namespace CapaDatos
             else
                 cmd.Parameters.AddWithValue("@CamaMatrimonial", DBNull.Value);
 
-            if (reserva.AdicionalCama)
+          
                 cmd.Parameters.AddWithValue("@AdicionalCama", reserva.AdicionalCama);
-            else
-                cmd.Parameters.AddWithValue("@AdicionalCama", DBNull.Value);
+           
+                
 
 
-            if (reserva.Cotizar)
+            
                 cmd.Parameters.AddWithValue("@Cotizar", reserva.Cotizar);
-            else
-                cmd.Parameters.AddWithValue("@Cotizar", DBNull.Value);
+          
+                
 
 
            

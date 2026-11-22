@@ -12,34 +12,63 @@ namespace CapaSesion
 {
     public class CS_Reserva
     {
-        public int NroReserva { get; set; }
-        public int Id_pasajero { get; set; }
-        public int Id_Paquete { get; set; }
-        public int? NroPago { get; set; }
-        public int CantidadPasajeros { get; set; }
-        public int Id_Vendedor { get; set; }
-        public int? CantMenorTres { get; set; }
-        public int? AsientosCama { get; set; }
-        public int? AsientosSemiCama { get; set; }
-        public int? Single { get; set; }
-        public int? Doble { get; set; }
-        public int? Triple { get; set; }
-        public int? Cuadruple { get; set; }
-        public string AscensoMicro { get; set; }
-        public int? CamaSimple { get; set; }
-        public int? CamaMatrimonial { get; set; }
-        public bool Cotizar { get; set; }
-        public double? Senia { get; set; }
-        public string Observacion { get; set; }
-        public DateTime FechaSalida { get; set; }
 
-        public DateTime FechaReserva = DateTime.Now;
+        //1
+        //no se puede eliminar porque se necesita para las funciones de editar y eliminar reserva
+        public int NroReserva { get; set; }
+        
+      
+        //2
+        public int Id_Paquete { get; set; }
+        
+        
+        //3
+        public int CantidadPasajeros { get; set; }
+        //4
+        public int Id_Vendedor { get; set; }
+        //5
+        public int? CantMenorTres { get; set; }
+        //6
+        public int? AsientosCama { get; set; }
+        //7
+        public int? AsientosSemiCama { get; set; }
+        //8
+        public int? Single { get; set; }
+        //9
+        public int? Doble { get; set; }
+        //10
+        public int? Triple { get; set; }
+        //11
+        public int? Cuadruple { get; set; }
+        //12
+        public string AscensoMicro { get; set; }
+       //13
+        public int? CamaSimple { get; set; }
+        //14
+        public int? CamaMatrimonial { get; set; }
+        //15
+        public int Cotizar { get; set; }
+        //16
+        public double? Senia { get; set; }
+        //17
+        public string Observacion { get; set; }
+        //18
+        public DateTime FechaSalida { get; set; }
+        //19
+        public DateTime FechaReserva { get; set; } //= DateTime.Now;
+        //20
         public DateTime FechaRegreso { get; set; }
+        //21
         public string NombreTitular { get; set; }
+        //22
         public string ApellidoTitular { get; set; }
-        public bool AdicionalCama { get; set; }
+        //23
+        public int AdicionalCama { get; set; }
+        //24
         public int? Habitaciones { get; set; }
+        //25
         public string NombreVendedor { get; set; }
+        //26
         public string Destino { get; set; }
 
         public List<CS_Reserva> ListReserva = new List<CS_Reserva>();
