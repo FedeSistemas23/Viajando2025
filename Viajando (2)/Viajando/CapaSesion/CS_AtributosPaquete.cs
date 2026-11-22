@@ -28,6 +28,6 @@ namespace CapaSesion
         public int AsientosCama { get; set; }
         public int AsientosSemicama { get; set; }
         public string Estado {  get; set; }
-        
+        public int Id_Destino { get; set; }
     }
 }

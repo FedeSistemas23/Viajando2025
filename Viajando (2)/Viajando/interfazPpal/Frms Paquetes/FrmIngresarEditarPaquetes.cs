@@ -13,12 +13,14 @@ namespace interfazPpal
         CS_ValidarFormulario Validar;
         CS_LimpiarFormularios Limpiador;
         CN_Bitacora bitacora;
+        CN_TraerIdDestino CV_traerIdDestino= new CN_TraerIdDestino();
 
         string NombreHotel;
         int Id_Destino;
         string destino;
         bool editar = false;
         int Id_Paquete;
+        int Id_DestinoReal;
 
         public FrmIngresarEditarPaquetes()
         {
@@ -29,9 +31,9 @@ namespace interfazPpal
         }
         private void FrmIngresarEditarPaquetes_Load(object sender, EventArgs e)
         {
-            //MostrarPaquetes();
-            //CargarComboDestino();
-            /*cmbBus.Items.Clear();
+            MostrarPaquetes();
+            CargarComboDestino();
+            cmbBus.Items.Clear();
             cmbBus.Items.Insert(0, "Seleccione el Bus");
             cmbTipoBus.Items.Clear();
             cmbTipoBus.Items.Insert(0, "Tipo de Bus");
@@ -44,28 +46,28 @@ namespace interfazPpal
             cmbBus.SelectedIndex = 0;
             cmbTipoBus.SelectedIndex = 0;
             cmbHotel.SelectedIndex = 0;
-            */
+
             //txtDestino.Enabled = false;
             //a partir de aca hago algunas configuraciones del dgvPaquetes.
 
-            dgvPaquetes.RowHeadersVisible = false;
-            dgvPaquetes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvPaquetes.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            //dgvPaquetes.RowHeadersVisible = false;
+            dgvPaquetes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.ColumnHeader;
+           // dgvPaquetes.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
 
             foreach (DataGridViewColumn column in dgvPaquetes.Columns)
             {
-                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+                //column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             }
 
             //dgvPaquetes.Columns["FechaSalida"].DisplayIndex = 4; // Primera posición
             //dgvPaquetes.Columns["FechaRegreso"].DisplayIndex = 5; // Segunda posición
-            int[] columnasParaOcultar = { 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 };
+            int[] columnasParaOcultar = {/* 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20*/ };
 
             foreach (int indice in columnasParaOcultar)
             {
                 if (indice < dgvPaquetes.Columns.Count)
                 {
-                    dgvPaquetes.Columns[indice].Visible = false;
+                    //dgvPaquetes.Columns[indice].Visible = false;
                 }
             }
         }
@@ -75,18 +77,20 @@ namespace interfazPpal
             List<CS_AtributosPaquete> Paquetes = new List<CS_AtributosPaquete>();
             Paquetes = CargadorDgv.MostrarPaquetes();
             dgvPaquetes.DataSource = Paquetes;
+           
         }
 
 
         public void btnAgregarDestino_Click(object sender, EventArgs e)
         {
             FrmAgregarDestino NuevoDestino = new FrmAgregarDestino(this);
+           
             NuevoDestino.ShowDialog();
         }
 
         public void AgregarDestinoAlTextBox(int id_destino, string destino)
-        {
-            Id_Destino = id_destino;
+        { // Este metodo nunca se llama
+            //Id_Destino = id_destino;
             //txtDestino.Text = destino;
         }
         public void AgregarHotelAlCombo(string nombreHotel)
@@ -111,7 +115,7 @@ namespace interfazPpal
                         {
                             FechaSalida = Convert.ToDateTime(dtpFechaSalida.Value),
                             FechaRegreso = Convert.ToDateTime(dtpFechaRegreso.Value),
-                            Destino = Convert.ToString(cmbDestino.ValueMember),
+                            Destino = Convert.ToString(cmbDestino.Text),
                             CantidadDias = Convert.ToInt32(npdCantidasDias.Value),
                             CantidadNoches = Convert.ToInt32(npdCantidadNoches.Value),
                             Regimen = Convert.ToString(cmbRegimen.Text),
@@ -131,6 +135,7 @@ namespace interfazPpal
                             CantidadAsientos = Convert.ToInt32(npdCantidadAsientos.Value),
                             AsientosCama = Convert.ToInt32(npdAsientosSemicama.Value),
                             AsientosSemicama = Convert.ToInt32(npdAsientosCama.Value),
+                            Id_Destino=Id_DestinoReal
                         };
                         int SeGuardoPaquete = NuevoPaquete.GuardarPaqueteL(Paquete);
                         if (SeGuardoPaquete == 1)
@@ -340,6 +345,7 @@ namespace interfazPpal
                     habitacionesYRegimen = CargadorHabitacionesyRegimen.CargarHabitacionesL(nombreHotel);
                     if (habitacionesYRegimen != null)
                     {
+                       
                         cmbRegimen.Items.Add("Desayuno");
                         cmbRegimen.Items.Add("Media Pension");
                         cmbRegimen.Items.Add("Pension Completa");
@@ -426,6 +432,12 @@ namespace interfazPpal
 
         private void cmbDestino_SelectedIndexChanged_1(object sender, EventArgs e)
         {
+            Id_DestinoReal = CV_traerIdDestino.TraerIdDestino(cmbDestino.Text);
+            // no puedo limpiar los combobox para que no se repitan los campos porque deja de funcionar 
+             //el combobox de regimen
+
+          //  cmbBus.Items.Clear();
+          //  cmbHotel.Items.Clear();
             List<string> Buses = new List<string>();
             List<string> Hoteles = new List<string>();
             CN_CargaComboBus CargadorBus = new CN_CargaComboBus();
@@ -441,9 +453,11 @@ namespace interfazPpal
                     Buses = CargadorBus.CargadorComboBusL(Destino);
                     if (Hoteles.Count > 0)
                     {
+
                         cmbHotel.Items.AddRange(Hoteles.ToArray());
                         if (Buses.Count > 0)
                         {
+
                             cmbBus.Items.AddRange(Buses.ToArray());
                         }
                         else
@@ -456,6 +470,7 @@ namespace interfazPpal
                         MessageBox.Show("Ese destino no tiene hoteles, debe cargarlos.");
                     }
                 }
+               
             }
             catch (Exception ex)
             {
