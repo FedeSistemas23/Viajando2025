@@ -14,19 +14,14 @@ namespace CapaNegocio
 
         public int MostrarNumReservaCN()
         {
-           // try
-            //{
+          
                 int Nreserva = reservaCN.TraerNumReserva();
                 Console.WriteLine("Numero de reserva : ", Nreserva);
-                //if (Nreserva = 0)
-              //  {
-                    return Nreserva + 2;
+         
+                    return Nreserva + 1;
 
                 
-               // else return 0;
-           // }
-            //catch { return 0; }
-   
+           
         }
 
         public int TraeIdPax()

@@ -44,7 +44,12 @@ namespace CapaDatos
                 cmd.Parameters.AddWithValue("@Coste", paquete.Coste);
                 cmd.Parameters.AddWithValue("@FechaSalida", paquete.FechaSalida);
                 cmd.Parameters.AddWithValue("@TipoBus", paquete.TipoBus);
+                cmd.ExecuteNonQuery();
 
+                return 1;
+
+        
+             /*   
                 // Parámetro de salida para el ID del nuevo paquete
                 SqlParameter idPaqueteParam = new SqlParameter("@IdnuevoPaquete", SqlDbType.Int)
                 {
@@ -69,6 +74,7 @@ namespace CapaDatos
 
                 // Retornar true si resultado es 1, indicando éxito
                 return resultado;
+             */
             }
             catch (Exception ex)
             {
