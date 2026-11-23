@@ -16,6 +16,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Requerimientos", "Requerimientos", "{6352776E-4DD7-4228-92F3-1D4C96AB1001}"
 	ProjectSection(SolutionItems) = preProject
 		CambiarYMejorar.cs = CambiarYMejorar.cs
+		..\..\..\..\..\Desktop\VIAJANDOVPEDRO\Viajando V3 - disponibilidad\cambiosPedro.cs = ..\..\..\..\..\Desktop\VIAJANDOVPEDRO\Viajando V3 - disponibilidad\cambiosPedro.cs
 		readme.cs = readme.cs
 	EndProjectSection
 EndProject
