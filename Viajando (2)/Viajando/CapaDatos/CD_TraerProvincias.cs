@@ -33,7 +33,7 @@ namespace CapaDatos
                                    // Id_Provincia = reader.GetInt32(0),
                                    // Provincia = reader.GetString(1)
                                    // Id_Pais = reader.GetInt32(2),
-                                    Id_Provincia = Convert.ToInt32(reader["Id_Provincia"]),
+                                   // Id_Provincia = Convert.ToInt32(reader["Id_Provincia"]),
                                      Provincia = Convert.ToString(reader["Provincia"]),
                                     // Id_Pais = Convert.ToInt32(reader["Id_Pais"])*/
                                 };

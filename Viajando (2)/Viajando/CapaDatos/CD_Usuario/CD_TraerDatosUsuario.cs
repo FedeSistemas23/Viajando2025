@@ -12,49 +12,107 @@ using CapaSesion;
 
 namespace CapaDatos
 {
-   public class CD_TraerDatosUsuario : Conexion
+    public class CD_TraerDatosUsuario : Conexion
+
     {
+
+
+        SqlCommand cmd = new SqlCommand();
+        Conexion conexion = new Conexion();
         List<CN_Nuevo_Usuario> lista = new List<CN_Nuevo_Usuario>();
 
         public List<CN_Nuevo_Usuario> ObtenerUsuarios()
         {
             try
             {
-                using (SqlConnection conexion = AbrirConexion())
+
+            
+
+                cmd.Connection = conexion.AbrirConexion();
+                cmd.CommandText = "MostrarDatosUsuario";
+                //cmd.Parameters.Clear();
+                cmd.CommandType = CommandType.StoredProcedure;
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
                 {
-                    using (SqlCommand cmd = new SqlCommand("MostrarDatosUsuario", conexion))
+                    CN_Nuevo_Usuario usuario = new CN_Nuevo_Usuario
                     {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        SqlDataReader dr = cmd.ExecuteReader();
+                        Id_Usuario = Convert.ToInt32(dr["IdUsuario"]),
+                        Username = dr["Username"].ToString(),
+                        // password = dr["Password"].ToString(),
+                        //Digito = Convert.ToInt32(dr["Digito"].ToString()),
+                        Nombre = dr["Nombre"].ToString(),
+                        Email = dr["Email"].ToString(),
+                        Apellidos = dr["Apellidos"].ToString(),
+                        TipoDocumento = dr["TipoDocumento"].ToString(),
+                        NumDocumento = dr["NumDocumento"].ToString(),
+                        //descomentar cuando haya familias creadas
+                        //Familia = Convert.ToInt32( dr["Id_Familia"]),
+                        Telefono = dr["Telefono"].ToString(),
+                        Celular = dr["Celular"].ToString()
+                    };
 
-                        while (dr.Read())
+                    lista.Add(usuario);
+
+
+
+
+
+
+
+
+
+
+                    /*
+                    using (SqlConnection conexion = AbrirConexion())
+                    {
+                        using (SqlCommand cmd = new SqlCommand("MostrarDatosUsuario", conexion))
                         {
-                            CN_Nuevo_Usuario usuario = new CN_Nuevo_Usuario
+                            cmd.CommandType = CommandType.StoredProcedure;
+                            SqlDataReader dr = cmd.ExecuteReader();
+
+                            while (dr.Read())
                             {
-                                //IdUsuario = Convert.ToInt32(dr["IdUsuario"]),
-                                Username = dr["Username"].ToString(),
-                               // password = dr["Password"].ToString(),
-                                //Digito = Convert.ToInt32(dr["Digito"].ToString()),
-                                Nombre = dr["Nombre"].ToString(),
-                                Email = dr["Email"].ToString(),
-                                Apellidos = dr["Apellidos"].ToString(),
-                                NumDocumento = dr["NumDocumento"].ToString(),
-                                Telefono = dr["Telefono"].ToString(),
-                                Celular = dr["Celular"].ToString()
-                            };
+                                CN_Nuevo_Usuario usuario = new CN_Nuevo_Usuario
+                                {
+                                    Id_Usuario = Convert.ToInt32(dr["IdUsuario"]),
+                                    Username = dr["Username"].ToString(),
+                                   // password = dr["Password"].ToString(),
+                                    //Digito = Convert.ToInt32(dr["Digito"].ToString()),
+                                    Nombre = dr["Nombre"].ToString(),
+                                    Email = dr["Email"].ToString(),
+                                    Apellidos = dr["Apellidos"].ToString(),
+                                    TipoDocumento = dr["TipoDocumento"].ToString(),
+                                    NumDocumento = dr["NumDocumento"].ToString(),
+                                    //descomentar cuando haya familias creadas
+                                    //Familia = Convert.ToInt32( dr["Id_Familia"]),
+                                    Telefono = dr["Telefono"].ToString(),
+                                    Celular = dr["Celular"].ToString()
+                                };
 
-                            lista.Add(usuario);
+                                lista.Add(usuario);
 
+                            }
+
+                            return lista;
                         }
-
-                        return lista;
-                    }
-
+                    */
                 }
+
+                return lista;
+
             }
             catch (Exception ex)
             {
-                   throw new Exception("Error al ejecutar SP o Conexion a la BD. \n\n" + ex.Message);
+
+                throw new Exception("Error al ejecutar SP o Conexion a la BD. \n\n" + ex.Message);
+
+            }
+            finally
+            {
+                cmd.Parameters.Clear();
+                cmd.Connection = conexion.CerrarConexion();
             }
         }
     }

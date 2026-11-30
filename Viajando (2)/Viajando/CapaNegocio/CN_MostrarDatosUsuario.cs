@@ -10,11 +10,10 @@ using CapaSesion;
 
 namespace CapaNegocio
 {
-    class CN_MostrarDatosUsuario : CapaSesion.CN_Nuevo_Usuario
+    class CN_MostrarDatosUsuarios : CapaSesion.CN_Nuevo_Usuario
     {
 
-        CapaSesion.CN_Nuevo_Usuario CS_usuario = new CapaSesion.CN_Nuevo_Usuario();
-
+       
 
     }  
     

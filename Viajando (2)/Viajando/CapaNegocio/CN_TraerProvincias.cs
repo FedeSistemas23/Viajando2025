@@ -16,16 +16,13 @@ namespace CapaNegocio
             try
             {
 
-                listaprovincias = null;
-                listaprovincias = traerProvCN.TraerProvinciasCD().ToList(); ;
-                if (listaprovincias == null)
-                {
-                    return null;
-                }
-                else
-                {
+
+                listaprovincias = traerProvCN.TraerProvinciasCD();
+               
+                
+                
                     return listaprovincias;
-                }
+                
                // return traerProvCN.TraerProvinciasCD();
 
             }

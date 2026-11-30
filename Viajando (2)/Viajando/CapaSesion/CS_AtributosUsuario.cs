@@ -8,7 +8,7 @@ namespace CapaSesion
     public class CN_Nuevo_Usuario
     {
         public int Id_Usuario { get; set; }
-        //esta
+        //estan en usuarios
         public string Username { get; set; }
         //esta
         public string password { get; set; } // se genera con el Aleatorio en Servicios
@@ -55,7 +55,7 @@ namespace CapaSesion
         public int VencePass { get; set; }
         //password
         public bool AvisarVencimientoPassword { get; set; }
-        //no se como hacer esto. una tabla aparte quiza
+        //
         public bool ContraseñasAnteriores { get; set; }
         // todo esto en password
         public bool Minuscula { get; set; }

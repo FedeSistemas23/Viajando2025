@@ -9,7 +9,31 @@ using CapaSesion;
 namespace CapaNegocio.CN_Usuario
 {
   public class CN_MostrarDatosUsuario
-    {
+  {
+
+        CD_TraerDatosUsuario CN_TraerDatosUsuario = new CD_TraerDatosUsuario();
+        List<CN_Nuevo_Usuario> lista = new List<CN_Nuevo_Usuario>();
+        public List<CN_Nuevo_Usuario> mostrarUsuarios()
+        {
+            lista = CN_TraerDatosUsuario.ObtenerUsuarios();
+            return lista;
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        /*
         CD_TraerDatosUsuario cdUsuario;
         List<CapaSesion.CN_Nuevo_Usuario> listaUsuarios;
 
@@ -39,5 +63,6 @@ namespace CapaNegocio.CN_Usuario
         }
         
 
+    */
     }
 }

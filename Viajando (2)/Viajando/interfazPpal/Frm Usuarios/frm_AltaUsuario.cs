@@ -21,6 +21,7 @@ namespace interfazPpal.Frm_Usuarios
         CN_Alta_Usuario alta_Usuario=new CN_Alta_Usuario();
         List<CN_Nuevo_Usuario> listaUsuariosCS = new List<CN_Nuevo_Usuario>();
         CN_MostrarDatosUsuario usuario = new CN_MostrarDatosUsuario();
+     
         CN_ObtenerEstadosUsuario MostrarEstado = new CN_ObtenerEstadosUsuario();
         CN_EditarDatosUsuario editarUsuarioCN = new CN_EditarDatosUsuario();
 
@@ -43,8 +44,13 @@ namespace interfazPpal.Frm_Usuarios
 
             MostrarEstado.TraerEstadosCN();
             DGV_datosUsuario.RowHeadersVisible = false;
-            listaUsuariosCS = usuario.MostrarDatosDGV();
+           
+            //se usa para los filtros
+            listaUsuariosCS = usuario.mostrarUsuarios();
             DGV_datosUsuario.DataSource = null;
+            DGV_datosUsuario.DataSource=usuario.mostrarUsuarios();
+
+
 
             CargarEstadosEnComboBox();
             CargarLocalidades();
@@ -95,8 +101,8 @@ namespace interfazPpal.Frm_Usuarios
 
         public void cargarProvincias()
         {
-            listaProvincias = traerProvincias.traerProvinciasCN().ToList();
-            cmbProvincia.DataSource = listaProvincias.ToList();//traerProvincias.traerProvinciasCN().ToList();
+            listaProvincias = traerProvincias.traerProvinciasCN();
+            cmbProvincia.DataSource = listaProvincias;
             cmbProvincia.DisplayMember = "Provincia";
             cmbProvincia.ValueMember = "Id_Provincia";
         }
