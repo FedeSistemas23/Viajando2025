@@ -16,6 +16,9 @@ namespace interfazPpal.Frm_Usuarios
     {
         bool editarUsuario = false;
 
+        
+        CN_Nuevo_Usuario nuevousuario=new CN_Nuevo_Usuario();
+        CN_Alta_Usuario alta_Usuario=new CN_Alta_Usuario();
         List<CN_Nuevo_Usuario> listaUsuariosCS = new List<CN_Nuevo_Usuario>();
         CN_MostrarDatosUsuario usuario = new CN_MostrarDatosUsuario();
         CN_ObtenerEstadosUsuario MostrarEstado = new CN_ObtenerEstadosUsuario();
@@ -149,6 +152,8 @@ namespace interfazPpal.Frm_Usuarios
 
         public void CN_CargarControles(bool editarUsuario)
         {
+
+            //sacar este if 
             if (editarUsuario)
             {
 
@@ -188,11 +193,8 @@ namespace interfazPpal.Frm_Usuarios
             CN_CargarControles(editarUsuario);
 
         }
-        private void button2_Click_1(object sender, EventArgs e)
-        {
-            FrmCambioContrasenia frm = new FrmCambioContrasenia();
-            frm.ShowDialog();
-        }
+       
+        // debe haber un  formulario para cambiar contraseña desde l
 
         // METODOS PARA CARGAR LOS COMBO BOX DEL FORMULARIO
 
@@ -275,7 +277,8 @@ namespace interfazPpal.Frm_Usuarios
                     if (editarUsuario == false)
                     {
 
-                        CN_Alta_Usuario AltaUsuario = new CN_Alta_Usuario();
+                       // CN_Alta_Usuario AltaUsuario = new CN_Alta_Usuario();
+                        
                         string pass = Aleatorios.Armar();
                         string concatenados = pass + txtUsuario.Text;
 
@@ -303,7 +306,7 @@ namespace interfazPpal.Frm_Usuarios
                         NuevoUsuario.Provincia = cmbProvincia.DisplayMember;
                         NuevoUsuario.Localidad = cmbLocalidades.DisplayMember;
 
-                        AltaUsuario.AñadirAtributos(NuevoUsuario);
+                      alta_Usuario.AñadirAtributos(NuevoUsuario);
                         listaUsuariosCS.Add(NuevoUsuario);
                         muestraDatos();
                         limpiar.Limpiar(panelForm);
