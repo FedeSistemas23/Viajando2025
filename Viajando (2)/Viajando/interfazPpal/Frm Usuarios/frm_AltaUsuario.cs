@@ -268,8 +268,8 @@ namespace interfazPpal.Frm_Usuarios
         {
             CS_LimpiarFormularios limpiar = new CS_LimpiarFormularios();
 
-            editarUsuario = false;
-            if (!editarUsuario)
+           // editarUsuario = false;
+          
                 try
                 { //     ALTA DE USUARIO
                     if (editarUsuario == false)
@@ -282,8 +282,8 @@ namespace interfazPpal.Frm_Usuarios
                         ArmarMail.Preparar(txtUsuario.Text, txtEmail.Text, pass);
                         string hasheo = Seguridad.SHA256(concatenados);
 
-
-                        CapaSesion.CN_Nuevo_Usuario NuevoUsuario = new CapaSesion.CN_Nuevo_Usuario()
+                    // modificar la bd y el codigo para que contenga todos los valores
+                        CN_Nuevo_Usuario NuevoUsuario = new CN_Nuevo_Usuario()
                         {
                             Username = txtUsuario.Text,
                             password = hasheo,
@@ -294,7 +294,10 @@ namespace interfazPpal.Frm_Usuarios
                             TipoDocumento = txtTipoDocumento.Text,
                             NumDocumento = txtNumeroDocumento.Text,
                             Telefono = txtTelefono.Text,
-                            Celular = txtCelular.Text
+                            Celular = txtCelular.Text,
+                            Provincia=cmbProvincia.Text,
+                            Partido=cmbPartido.Text,
+                            Localidad=cmbLocalidades.Text,
                         };
 
                         NuevoUsuario.Provincia = cmbProvincia.DisplayMember;

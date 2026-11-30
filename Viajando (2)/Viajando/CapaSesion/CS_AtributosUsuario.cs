@@ -43,7 +43,7 @@ namespace CapaSesion {
         public int VenceUsuario { get; set; }
         public int VencenPermisos { get; set; }
         public List<string> Permisos { get; set; } = new List<string>();
-        public DateTime? fechaPrimerIngreso { get; set; }
+       // public DateTime? fechaPrimerIngreso { get; set; }
         public DateTime? fechaUltimoCambio { get; set; }
 
         List<string> Usuarios { get; set; } = new List<string>();

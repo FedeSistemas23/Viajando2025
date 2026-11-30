@@ -22,7 +22,7 @@ namespace CapaDatos
             {
                 using (SqlConnection conexion = AbrirConexion())
                 {
-                    using (SqlCommand cmd = new SqlCommand("SP_MostrarDatosUsuario", conexion))
+                    using (SqlCommand cmd = new SqlCommand("MostrarDatosUsuario", conexion))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         SqlDataReader dr = cmd.ExecuteReader();
