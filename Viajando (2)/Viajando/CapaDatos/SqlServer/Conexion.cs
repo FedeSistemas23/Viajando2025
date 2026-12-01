@@ -12,7 +12,7 @@ namespace CapaDatos
     public class Conexion
     {
 
-        private SqlConnection ConexionBd = new SqlConnection("Server=localhost\\SQLEXPRESS;Database=master;User Id=sa;Password=1234;TrustServerCertificate=True;");
+        private SqlConnection ConexionBd = new SqlConnection("Server=localhost\\SQLEXPRESS;Database=viajando;User Id=sa;Password=1234;TrustServerCertificate=True;");
         public SqlConnection AbrirConexion()
         {
             if (ConexionBd.State == ConnectionState.Closed)

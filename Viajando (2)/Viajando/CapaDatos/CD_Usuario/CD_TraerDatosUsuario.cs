@@ -29,21 +29,22 @@ namespace CapaDatos
             
 
                 cmd.Connection = conexion.AbrirConexion();
+                cmd.CommandType = CommandType.StoredProcedure;
                 cmd.CommandText = "MostrarDatosUsuario";
                 //cmd.Parameters.Clear();
-                cmd.CommandType = CommandType.StoredProcedure;
+                
                 SqlDataReader dr = cmd.ExecuteReader();
 
                 while (dr.Read())
                 {
                     CN_Nuevo_Usuario usuario = new CN_Nuevo_Usuario
                     {
-                        Id_Usuario = Convert.ToInt32(dr["IdUsuario"]),
+                        Id_Usuario = Convert.ToInt32(dr["Id_Usuario"]),
                         Username = dr["Username"].ToString(),
                         // password = dr["Password"].ToString(),
                         //Digito = Convert.ToInt32(dr["Digito"].ToString()),
                         Nombre = dr["Nombre"].ToString(),
-                        Email = dr["Email"].ToString(),
+                        Email = dr["email"].ToString(),
                         Apellidos = dr["Apellidos"].ToString(),
                         TipoDocumento = dr["TipoDocumento"].ToString(),
                         NumDocumento = dr["NumDocumento"].ToString(),
